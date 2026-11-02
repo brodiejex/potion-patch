@@ -1,0 +1,294 @@
+/* Potion Patch — a moonlit wizard's garden with parchment herb cards */
+
+:root {
+  --bg: #0f1a17;
+  --bg2: #1d2e29;
+  --panel: #1f302b;
+  --panel2: #263b35;
+  --line: #3b5a50;
+  --text: #ecf1e6;
+  --muted: #a9bfb3;
+  --gold: #e8c15a;
+  --accent: #b78cf0;
+  --danger: #ff8a7a;
+  --parchment: #f4ead0;
+  --ink: #2a2318;
+
+  /* Herb colors */
+  --mossbloom: #5c9c45;
+  --moonpetal: #7c86d6;
+  --emberroot: #d0603a;
+  --frostleaf: #4fa6c9;
+  --glimmercap: #b065c9;
+  --stormthistle: #c9a530;
+  --dragonsage: #2f8f6e;
+  --starlily: #e08bb3;
+
+  --card-w: 84px;
+  --card-h: 118px;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: radial-gradient(ellipse at top, var(--bg2), var(--bg) 70%) fixed;
+  color: var(--text);
+  font-family: Georgia, 'Palatino Linotype', serif;
+}
+
+button {
+  font: inherit;
+  cursor: pointer;
+  border-radius: 10px;
+  border: 1px solid var(--line);
+  padding: 8px 14px;
+  background: var(--panel);
+  color: var(--text);
+}
+button:disabled { opacity: 0.4; cursor: default; }
+button.primary { background: var(--gold); color: #2a1c05; border-color: #a77d1d; font-weight: bold; }
+button.primary:hover:not(:disabled) { filter: brightness(1.08); }
+button.secondary:hover:not(:disabled) { border-color: var(--gold); }
+button.big { padding: 12px 22px; font-size: 1.1rem; }
+button.link { background: none; border: none; color: var(--muted); text-decoration: underline; padding: 4px 6px; }
+button.icon-btn { padding: 6px 10px; }
+button.tiny { padding: 3px 8px; font-size: 0.78rem; }
+select { font: inherit; padding: 4px 8px; border-radius: 8px; border: 1px solid var(--line); background: var(--bg); color: var(--text); }
+
+.hidden { display: none !important; }
+.row { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; margin: 12px 0; align-items: center; }
+.small { color: var(--muted); font-size: 0.9rem; }
+.error, .message { color: var(--danger); }
+.message { text-align: center; margin: 6px 16px; }
+
+/* ---------- Setup and online ---------- */
+
+.setup { max-width: 520px; margin: 0 auto; padding: 32px 16px; text-align: center; }
+.logo { font-size: 3rem; margin: 0; color: var(--gold); text-shadow: 0 0 20px rgba(183, 140, 240, 0.4); }
+.logo.small { font-size: 2rem; }
+.tagline { color: var(--muted); }
+.menu { display: flex; flex-direction: column; gap: 12px; max-width: 320px; margin: 28px auto 8px; }
+.seats { display: flex; flex-direction: column; gap: 8px; margin: 20px 0 8px; }
+.seat { display: flex; gap: 8px; }
+.seat input {
+  flex: 1; min-width: 0; font: inherit; padding: 8px 12px; border-radius: 10px;
+  border: 1px solid var(--line); background: var(--bg); color: var(--text);
+}
+.toggle { width: 130px; }
+.toggle.bot { color: var(--muted); }
+.check { display: block; margin: 16px 0; }
+.check select { margin-left: 6px; }
+.setup .primary { margin-top: 8px; }
+.setup .link { display: block; margin: 12px auto; }
+input.wide {
+  display: block; width: 100%; max-width: 320px; margin: 10px auto; font: inherit; padding: 10px 14px;
+  border-radius: 10px; border: 1px solid var(--line); background: var(--bg); color: var(--text);
+}
+.code-input { text-transform: uppercase; letter-spacing: 0.4em; text-align: center; font-size: 1.4rem !important; }
+.room-code { margin: 16px 0 6px; color: var(--muted); }
+.room-code b { display: block; font-size: 3rem; letter-spacing: 0.25em; color: var(--gold); }
+.link-box {
+  flex: 1; min-width: 0; font: inherit; font-size: 0.85rem; padding: 8px 10px; border-radius: 10px;
+  border: 1px solid var(--line); background: var(--bg); color: var(--muted);
+}
+.lobby-seat { justify-content: space-between; align-items: center; background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 6px 6px 6px 14px; min-height: 44px; }
+.home-link { display: block; margin: 4px auto 12px; color: var(--muted); font-size: 0.95rem; }
+.home-link:hover { color: var(--gold); }
+
+/* ---------- Table ---------- */
+
+.table { max-width: 1100px; margin: 0 auto; padding: 0 16px 24px; }
+.topbar { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; padding: 12px 0; border-bottom: 1px solid var(--line); }
+.tiny-logo { font-size: 1.3rem; font-weight: bold; }
+.top-actions { display: flex; gap: 6px; flex-wrap: wrap; }
+.status { text-align: center; font-size: 1.1rem; margin: 14px 0 6px; }
+.tip { text-align: center; color: var(--accent); font-size: 0.9rem; margin: 0 auto 8px; max-width: 720px; }
+
+.opponents { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; margin: 12px 0; }
+.opp { background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 8px 12px; min-width: 170px; }
+.opp.active { border-color: var(--gold); box-shadow: 0 0 12px rgba(232, 193, 90, 0.25); }
+.opp-head { display: flex; justify-content: space-between; gap: 10px; align-items: baseline; }
+.opp-stats { color: var(--muted); font-size: 0.85rem; white-space: nowrap; }
+.mini-fields { display: flex; gap: 6px; margin: 6px 0 2px; }
+.mini { border-radius: 8px; padding: 2px 8px; font-size: 0.85rem; background: var(--hc, var(--panel2)); color: #fff; }
+.mini.empty { background: none; border: 1px dashed var(--line); color: var(--muted); }
+
+/* Herb color, used by cards, chips and buttons */
+.herb-mossbloom { --hc: var(--mossbloom); }
+.herb-moonpetal { --hc: var(--moonpetal); }
+.herb-emberroot { --hc: var(--emberroot); }
+.herb-frostleaf { --hc: var(--frostleaf); }
+.herb-glimmercap { --hc: var(--glimmercap); }
+.herb-stormthistle { --hc: var(--stormthistle); }
+.herb-dragonsage { --hc: var(--dragonsage); }
+.herb-starlily { --hc: var(--starlily); }
+
+/* ---------- Cards ---------- */
+
+.card {
+  position: relative; flex: none;
+  width: var(--card-w); height: var(--card-h);
+  border-radius: 10px; background: var(--parchment); color: var(--ink);
+  border: 3px solid var(--hc, #888);
+  display: flex; flex-direction: column; align-items: center; justify-content: space-between;
+  padding: 6px 3px 4px; box-shadow: 0 2px 6px rgba(0, 0, 0, 0.4);
+  background-image: linear-gradient(to bottom, color-mix(in srgb, var(--hc, #888) 22%, transparent), transparent 55%);
+}
+.card-icon { font-size: 2.1rem; line-height: 1; margin-top: 4px; }
+.card-name { font-size: 0.78rem; font-weight: bold; text-align: center; line-height: 1.1; }
+.ladder { display: flex; gap: 2px; justify-content: center; width: 100%; }
+.ladder span {
+  display: flex; flex-direction: column; align-items: center; font-size: 0.6rem; line-height: 1.1;
+  background: rgba(0, 0, 0, 0.07); border-radius: 4px; padding: 1px 2px; min-width: 17px;
+}
+.ladder i { font-style: normal; font-weight: bold; font-size: 0.72rem; }
+.badge {
+  position: absolute; top: -9px; right: -9px; background: var(--gold); color: #2a1c05;
+  border-radius: 999px; padding: 1px 7px; font-size: 0.75rem; font-weight: bold; border: 1px solid #a77d1d;
+}
+.card.stacked { box-shadow: 3px 3px 0 -1px var(--parchment), 3px 3px 0 1px var(--hc), 6px 6px 0 -1px var(--parchment), 6px 6px 0 1px var(--hc); }
+.card.back {
+  background: repeating-linear-gradient(45deg, #2c4a3f, #2c4a3f 8px, #24403a 8px, #24403a 16px);
+  border-color: #4f7a69; justify-content: center; font-size: 2rem;
+}
+.card.empty-pile { opacity: 0.35; }
+.card.compost { opacity: 0.8; }
+.card.front { outline: 3px solid var(--gold); outline-offset: 2px; }
+.card.pick { cursor: pointer; }
+.card.selected { outline: 3px solid var(--accent); outline-offset: 2px; transform: translateY(-4px); }
+
+/* ---------- Stall ---------- */
+
+.stall { display: flex; gap: 18px; justify-content: center; align-items: center; flex-wrap: wrap; margin: 16px 0; }
+.pile { display: flex; flex-direction: column; align-items: center; gap: 6px; text-align: center; }
+.market {
+  background: rgba(232, 193, 90, 0.07); border: 1px dashed var(--gold); border-radius: 14px;
+  padding: 10px 16px; min-width: 240px; text-align: center;
+}
+.market-title { color: var(--gold); margin-bottom: 8px; }
+.market-cards { display: flex; gap: 10px; justify-content: center; min-height: var(--card-h); align-items: center; }
+.stall-empty { color: var(--muted); font-style: italic; }
+
+/* ---------- Trading ---------- */
+
+.trade-panel { background: var(--panel); border: 1px solid var(--line); border-radius: 14px; padding: 12px 16px; margin: 12px 0; }
+.trade-panel h3, .garden h3 { margin: 0 0 8px; }
+.offers { display: flex; flex-direction: column; gap: 6px; }
+.offer {
+  display: grid; grid-template-columns: minmax(120px, auto) 1fr auto; gap: 10px; align-items: center;
+  background: var(--panel2); border: 1px solid var(--line); border-radius: 10px; padding: 6px 10px;
+}
+.offer.for-me { border-color: var(--gold); }
+.offer.mine { border-style: dashed; }
+.offer-body .for { color: var(--muted); margin: 0 4px; }
+.offer-buttons { display: flex; gap: 6px; }
+.chip { display: inline-block; border-radius: 999px; padding: 1px 9px; margin: 1px 0; font-size: 0.85rem; background: var(--hc); color: #fff; }
+
+.builder { border-top: 1px solid var(--line); margin-top: 12px; padding-top: 8px; }
+.builder h4 { margin: 4px 0 8px; }
+.builder-row { display: flex; gap: 10px; align-items: flex-start; margin: 8px 0; }
+.builder-row .label { width: 80px; flex: none; color: var(--muted); padding-top: 6px; }
+.give-list, .want-list { display: flex; flex-wrap: wrap; gap: 6px; }
+button.give {
+  display: flex; flex-direction: column; align-items: center; padding: 4px 10px; font-size: 0.85rem;
+  border-color: var(--hc); background: var(--panel2);
+}
+button.give small { color: var(--muted); font-size: 0.7rem; }
+button.give.on { background: var(--hc); color: #fff; }
+button.give.on small { color: #fff; }
+.want { display: inline-flex; align-items: center; gap: 4px; border: 1px solid var(--line); border-radius: 999px; padding: 2px 4px; }
+.want.on { border-color: var(--hc); background: color-mix(in srgb, var(--hc) 35%, transparent); }
+.want button.tiny { padding: 0 7px; border-radius: 999px; }
+.switcher { text-align: center; margin: 8px 0; }
+.switcher button { margin-left: 4px; }
+
+/* ---------- Your garden ---------- */
+
+.garden { background: var(--panel); border: 1px solid var(--line); border-radius: 14px; padding: 12px 16px; margin: 12px 0; }
+.garden h4 { margin: 14px 0 8px; font-weight: normal; }
+.garden-head { display: flex; gap: 14px; align-items: center; flex-wrap: wrap; }
+.coins { color: var(--gold); font-weight: bold; }
+.fields { display: flex; gap: 14px; flex-wrap: wrap; justify-content: center; }
+.plot {
+  display: flex; flex-direction: column; align-items: center; gap: 6px; text-align: center;
+  width: 150px; min-height: 200px; padding: 12px 8px; border-radius: 14px;
+  background: linear-gradient(#3a2e22, #2b2219); border: 2px solid #5a4632;
+}
+.plot.empty { justify-content: center; color: var(--muted); border-style: dashed; }
+.plot.target { border-color: var(--gold); box-shadow: 0 0 16px rgba(232, 193, 90, 0.5); cursor: pointer; }
+.plot.target:hover { filter: brightness(1.15); }
+.plot-info { font-size: 0.8rem; color: var(--muted); }
+.plot-info b { color: var(--gold); }
+.hand { display: flex; gap: 8px; flex-wrap: wrap; padding: 6px 4px; }
+.hand.pending { padding-top: 10px; }
+
+.log { margin-top: 14px; font-size: 0.85rem; color: var(--muted); border-top: 1px solid var(--line); padding-top: 8px; }
+.log div:first-child { color: var(--text); }
+
+/* ---------- 📺 Remote wizards ---------- */
+
+.toggle.remote { color: #7fd6ff; }
+.seat-actions { display: flex; gap: 6px; align-items: center; }
+.plot-label { font-size: 0.75rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
+
+/* The panel where the game runner enters a remote wizard's moves */
+.relay-panel { background: var(--panel); border: 2px solid #4f9fc4; border-radius: 14px; padding: 12px 16px; margin: 12px 0; }
+.relay-panel h3 { margin: 0 0 8px; color: #7fd6ff; }
+.relay-row { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; margin: 8px 0; }
+.relay-row .label { color: var(--muted); min-width: 80px; }
+.relay-row.extra { border-top: 1px solid var(--line); padding-top: 8px; }
+button.give.face-down {
+  background: repeating-linear-gradient(45deg, #2c4a3f 0 6px, #24403a 6px 12px);
+  border-color: #4f7a69; min-width: 52px;
+}
+button.give.face-down b { font-size: 1.2rem; color: var(--gold); font-family: system-ui, sans-serif; }
+button.give.face-down.on { outline: 3px solid var(--gold); }
+.relay-panel .offers { margin-bottom: 8px; }
+
+.steps { text-align: left; max-width: 520px; margin: 12px auto; line-height: 1.5; }
+.say { color: var(--gold); }
+.your-turn {
+  display: inline-block; margin: 4px 0; padding: 8px 16px; border-radius: 14px;
+  background: var(--gold); color: #2a1c05; font-size: 1.3rem; animation: pulse 1.4s ease-in-out infinite;
+}
+@keyframes pulse { 50% { box-shadow: 0 0 0 8px rgba(232, 193, 90, 0.25); } }
+
+/* The remote wizard's screen is often seen small over a video call, so make it big. */
+body.display-mode { --card-w: 108px; --card-h: 150px; font-size: 1.15rem; }
+body.display-mode .card-icon { font-size: 2.7rem; }
+body.display-mode .card-name { font-size: 0.9rem; }
+body.display-mode .hand .badge { font-size: 1.4rem; padding: 2px 12px; font-family: system-ui, sans-serif; }
+body.display-mode .status { font-size: 1.35rem; line-height: 1.6; }
+
+/* ---------- Overlays, rules, scores ---------- */
+
+#rules-layer { z-index: 20; }
+.layer {
+  position: fixed; inset: 0; z-index: 10;
+  background: rgba(8, 14, 12, 0.92);
+  display: flex; align-items: center; justify-content: center;
+  padding: 16px; overflow-y: auto;
+}
+.panel {
+  background: var(--panel); border: 1px solid var(--line); border-radius: 18px;
+  padding: 20px; max-width: 760px; width: 100%; text-align: center;
+  max-height: 100%; overflow-y: auto;
+}
+.panel h2 { margin-top: 0; color: var(--gold); }
+.rules { text-align: left; }
+.rules h2, .rules > button { display: block; margin-left: auto; margin-right: auto; text-align: center; }
+.rules li { margin: 6px 0; }
+.ladder-table, .scores { border-collapse: collapse; margin: 10px auto; }
+.ladder-table td, .ladder-table th, .scores td, .scores th { padding: 4px 10px; border-bottom: 1px solid var(--line); text-align: left; }
+.scores tr.win td { color: var(--gold); font-weight: bold; }
+
+@media (max-width: 600px) {
+  :root { --card-w: 70px; --card-h: 100px; }
+  .card-icon { font-size: 1.7rem; }
+  .card-name { font-size: 0.68rem; }
+  .plot { width: 130px; }
+  .offer { grid-template-columns: 1fr; }
+  .builder-row { flex-direction: column; }
+}
